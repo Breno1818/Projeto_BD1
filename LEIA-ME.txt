@@ -1,0 +1,54 @@
+PROJETO FINAL DE BANCO DE DADOS I
+Sistema de Gestão de Dados Desportivos do Campeonato Mundial de Fórmula 1 (SGDF1)
+Autor: Breno Joveliano
+Disciplina: Banco de Dados I — Prof. Murilo Varges da Silva
+IFSP — Campus Birigui (Bacharelado em Engenharia de Computação)
+
+1. AMBIENTE UTILIZADO
+- SGBD: PostgreSQL 18.7
+- Ferramenta cliente: psql (CLI oficial do PostgreSQL)
+
+2. CRIAÇÃO E CONEXÃO AO BANCO
+O script 01_estrutura.sql já cria o banco de dados sgdf1 e realiza a conexão via \c sgdf1 (para uso no psql).
+Caso utilize outro cliente gráfico (como pgAdmin ou DBeaver), crie manualmente o banco sgdf1, conecte-se a ele e execute os comandos CREATE TABLE do arquivo 01_estrutura.sql.
+
+3. ORDEM DE EXECUÇÃO DOS SCRIPTS
+Execute os scripts na pasta raiz do projeto, exatamente nesta ordem:
+
+  psql -d postgres -f 01_estrutura.sql
+  psql -d sgdf1 -f 02_alteracoes.sql
+  psql -d sgdf1 -f 03_dados.sql
+  psql -d sgdf1 -f 04_consultas.sql
+  psql -d sgdf1 -f 05_manipulacao.sql
+
+Para os testes de rejeição (executar separadamente, comando a comando, pois todos geram erros intencionais de integridade):
+
+  psql -d sgdf1 -f 06_testes_integridade.sql
+
+4. ESTADO DE REFERÊNCIA DAS CONSULTAS
+As 12 consultas do arquivo 04_consultas.sql foram elaboradas e validadas sobre o estado de referência gerado logo após a execução de 01_estrutura.sql, 02_alteracoes.sql e 03_dados.sql (antes das alterações e exclusões de 05_manipulacao.sql).
+
+5. COMO REINICIAR O PROJETO (AMBIENTE DE TESTES)
+O arquivo 99_limpeza.sql é opcional e destrutivo, e não faz parte da execução normal.
+Para limpar todas as tabelas do banco sgdf1 em ambiente de testes:
+
+  psql -d sgdf1 -f 99_limpeza.sql
+
+Para recriar o banco completamente do zero e voltar ao estado de referência:
+
+  psql -d postgres -c "DROP DATABASE IF EXISTS sgdf1;"
+  psql -d postgres -f 01_estrutura.sql
+  psql -d sgdf1 -f 02_alteracoes.sql
+  psql -d sgdf1 -f 03_dados.sql
+
+6. ESTRUTURA DE ARQUIVOS
+- relatorio.pdf              Relatório completo do projeto (etapas 1 a 3, decisões e evidências)
+- diagramas/                 DER e Modelo Lógico exportados (.png) e arquivos editáveis (.brM3)
+- 01_estrutura.sql           Criação do banco, tabelas e restrições iniciais
+- 02_alteracoes.sql          Alterações estruturais com ALTER TABLE (executar uma única vez)
+- 03_dados.sql               Carga inicial de dados
+- 04_consultas.sql           12 consultas DQL (Q01 a Q12)
+- 05_manipulacao.sql         Operações de UPDATE e DELETE com consultas de conferência
+- 06_testes_integridade.sql  Testes individuais de rejeição de integridade
+- 99_limpeza.sql             Limpeza opcional das tabelas (uso restrito a testes)
+- LEIA-ME.txt                Instruções de ambiente e reprodutibilidade
